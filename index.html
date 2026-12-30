@@ -1,45 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030405">
-<title>无詺五 · LumiOS</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="config.js"></script>
-<script defer src="app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<title>无詺五 · 个人主页</title>
+<meta name="description" content="无詺五的个人主页 —— 简介、开源项目与联系方式">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#72dfc7;--line:#24282d;scroll-padding-top:80px}
+body{margin:0;background:#090a0d;color:#f4f6fa;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent)}
+.wrap,nav{width:min(100% - 44px,980px);margin:auto}
+.top{position:sticky;top:0;background:#090a0d;border-bottom:1px solid var(--line);z-index:1}
+nav,.links,.actions,.contact a{display:flex;align-items:center}
+nav{justify-content:space-between;height:68px}
+.logo{font-weight:750;font-size:18px;letter-spacing:-.6px}
+.logo span,h1 span,.badge{color:var(--accent)}
+.links{gap:clamp(15px,4vw,36px);font-size:14px;color:#c0c5cf}
+header{text-align:center;padding:clamp(84px,13vh,155px) 0;position:relative}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#123a363b,transparent 70%),radial-gradient(#ffffff1c 1px,transparent 1px) center/22px 22px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+h1{font-size:clamp(34px,6vw,74px);line-height:1.25;letter-spacing:-.04em;margin:16px 0}
+.handle,.badge,.lang{font:13px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.07em}
+.handle{color:var(--accent)}
+.tagline{font-size:clamp(16px,2vw,21px);letter-spacing:.1em}
+.dot{margin:0 12px;color:#687780}
+.actions{justify-content:center;gap:12px;margin-top:32px}
+.actions a,.contact a{padding:10px 23px;border-radius:10px;border:1px solid #383f43;font-size:15px;font-weight:600}
+.actions a:first-child{background:var(--accent);color:#061815;border-color:transparent}
+.actions a:first-child:hover{background:#a3f4df}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2,h3,p{margin:0}
+h2{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;font-size:28px;line-height:1.5}
+p{color:#b6bfc8}
+.bio,.contact{display:grid;grid-template-columns:30% 1fr;align-items:center}
+.bio p+p{margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.card{display:flex;flex-direction:column;background:#101216;border-radius:16px;border:1px solid var(--line);padding:25px}
+.card:hover{border-color:#53887c}
+h3{font-size:19px;letter-spacing:-.03em;overflow-wrap:anywhere}
+h3:after{content:"↗";float:right;color:#95aca8}
+.card p{font-size:15px;margin:9px 0 20px}
+.lang{margin-top:auto;color:#c4ced9}
+.lang:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#abb7bf;margin-right:8px}
+.py:before{background:#6babf0}.js:before{background:#eed85b}.swift:before{background:#ff7358}
+.contact a{justify-self:start;gap:10px}.contact svg{fill:currentColor}
+footer{border-top:1px solid var(--line);color:#939eaa;font-size:13px;padding:24px 0 38px}
+@media(max-width:660px){
+.bio,.contact,.cards{grid-template-columns:1fr;gap:18px}
+section{padding:32px 0}
+.card{padding:20px}
+nav{height:58px}
+.logo{font-size:16px}
+.actions a{padding:9px 18px}
+}
+</style>
 </head>
-<body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<header><b><svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0"/></svg>LumiOS</b>
-<div class="tools glass"><button id="mode" title="切换长页浏览"></button><button id="full" title="切换全屏"></button><button id="settings" title="外观设置"></button></div></header>
-<main>
-<section class="identity glass">
-<div class="avatar"></div>
-<h1></h1><div class="handle"></div>
-<p id="bio"></p>
-<div class="actions"><a id="git" class="pill" target="_blank" rel="noopener">GitHub ↗</a><button class="pill" data-open="about">关于我</button></div>
-</section>
-<div class="widgets">
-<section class="clock glass"><div><small>北京 · UTC+8</small><time></time></div><span id="date"></span></section>
-<section class="feature glass"><div class="row"><small>精选项目</small><div><button id="prev" aria-label="上一个项目">‹</button><button id="next" aria-label="下一个项目">›</button></div></div>
-<div id="featured"></div><div id="dots"></div></section>
-</div></main>
-<div id="pages"></div>
-<nav class="glass" aria-label="桌面程序"></nav>
-<template id="preferences">
-<label>壁纸<select id="wall"><option>暮色山湖</option><option>极光星夜</option><option>晨曦云海</option><option>黑曜轨道</option></select></label>
-<label>自选壁纸<input type="file" accept="image/*" id="file"></label>
-<label>外观<select id="theme"><option>跟随系统</option><option>深色</option><option>浅色</option></select></label>
-<label>玻璃浓度<input type="range" min="25" max="90" id="opacity"></label>
-<label>背景模糊<input type="range" min="0" max="40" id="blur"></label>
-<label>动态效果<input type="checkbox" id="motion"></label>
-<button class="pill" id="reset">恢复默认</button>
-</template>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feImage id="map" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-</body></html>
+<body id="top">
+<div class="top"><nav aria-label="主导航">
+<a class="logo" href="#top">Mrlyh666<span>.</span></a>
+<div class="links"><a href="#about">关于</a><a href="#projects">项目</a><a href="#contact">联系</a></div>
+</nav></div>
+<main class="wrap">
+<header>
+<div class="handle">@Mrlyh666</div>
+<h1>你好，我是<span>无詺五</span></h1>
+<p class="tagline">开发者<span class="dot">·</span>折腾技术<span class="dot">·</span>热爱开源</p>
+<div class="actions"><a href="#projects">查看项目 ↓</a><a href="https://github.com/Mrlyh666" target="_blank" rel="noopener">GitHub ↗</a></div>
+</header>
+<section class="bio" id="about">
+    <h2>简介 <span class="badge">ABOUT</span></h2>
+    <div><p>欢迎来到我的个人主页。我平时写写代码、做做项目，关注的工具链和开源技术比较杂。</p>
+    <p>下面是我的一些公开项目，欢迎参观、提 Issue。</p></div>
+  </section>
+
+  <section id="projects">
+    <div >
+      <h2>开源项目 <span class="badge">PROJECTS</span></h2>
+      <div class="cards">
+        <a class="card" href="https://github.com/Mrlyh666/zhike-cs" target="_blank" rel="noopener">
+          <h3>zhike-cs</h3>
+          <p>知客 · 电商智能客服 —— FastAPI + LangChain + LangGraph + Milvus 混合检索 + Langfuse 可观测，求职/教学项目。</p>
+          <div class="lang py">Python</div>
+        </a>
+        <a class="card" href="https://github.com/Mrlyh666/github-weekly-trending" target="_blank" rel="noopener">
+          <h3>github-weekly-trending</h3>
+          <p>GitHub 每周趋势项目，按语言和领域分类。</p>
+          <div class="lang js">JavaScript</div>
+        </a>
+        <a class="card" href="https://github.com/Mrlyh666/Lumora-Music" target="_blank" rel="noopener">
+          <h3>Lumora-Music</h3>
+          <p>基于 Metrolist 的独立 iOS 音乐播放器移植，外观灵感来自 Mochy Music。GPL-3.0。</p>
+          <div class="lang swift">Swift</div>
+        </a>
+        <a class="card" href="https://github.com/Mrlyh666?tab=repositories" target="_blank" rel="noopener">
+          <h3>更多…</h3>
+          <p>查看我在 GitHub 上的全部公开仓库。</p>
+          <div class="lang">GitHub</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>联系我 <span class="badge">CONTACT</span></h2>
+    <a href="https://github.com/Mrlyh666" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub @Mrlyh666
+    </a>
+  </section>
+
+  <footer>© 2026 无詺五 · GitHub Pages</footer>
+</main>
+</body>
+</html>
