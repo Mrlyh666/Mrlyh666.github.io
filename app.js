@@ -45,9 +45,17 @@ function tick(){
  $('#date').textContent=now.toLocaleDateString('zh-CN',{timeZone,month:'long',day:'numeric'})+'\n'+now.toLocaleDateString('zh-CN',{timeZone,weekday:'long'});
 }
 tick();setInterval(tick,10000);
-const defaults={wall:0,theme:0,opacity:57,blur:22,motion:true,read:false};
+const defaults={blackEdition:true,wall:3,theme:1,opacity:68,blur:22,motion:true,read:false};
 let prefs={...defaults};
-try{Object.assign(prefs,JSON.parse(localStorage.getItem('lumi-v1')))}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem('lumi-v1'));
+ if(saved && !saved.blackEdition){
+   if(saved.theme===0)saved.theme=1;
+   if(saved.wall===0)saved.wall=3;
+ }
+ Object.assign(prefs,saved);
+}catch{}
+prefs.blackEdition=true;
 const dark=matchMedia('(prefers-color-scheme:dark)'), reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let z=10, active='home', custom='';
 const windows={}, buttons={};
@@ -200,6 +208,31 @@ function landscape(){
  if(custom)return;
  let seed=810;
  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ if(prefs.wall===3){
+  c.fillStyle='#030405';c.fillRect(0,0,w,h);
+  const radius=Math.hypot(w,h)*.71,cx=w*.61,cy=h*.09+radius;
+  const glow=c.createRadialGradient(cx,cy,0,cx,cy,radius+h*.34);
+  const rim=radius/(radius+h*.34);
+  for(const [at,color] of [[0,'#020304'],[rim*.78,'#050608'],[rim*.962,'#11151a'],[rim*.996,'#363d46'],[rim,'#cad9e8'],[rim+.001,'#677681'],[rim+.009,'#222830'],[1,'#030405']])glow.addColorStop(at,color);
+  c.fillStyle=glow;c.fillRect(0,0,w,h);
+  for(let i=0;i<w*h/1050;i++){
+   const x=rand()*w,y=rand()*h;
+   if(Math.hypot(x-cx,y-cy)<radius)continue;
+   c.fillStyle='rgba(230,241,255,'+rand()*.8+')';
+   c.fillRect(x,y,1.3,1.3);
+  }
+  c.lineWidth=.75;
+  for(let i=0;i<38;i++){
+   c.strokeStyle='rgba(173,199,222,'+(.04+.26*Math.pow(Math.cos(i*.08),4))+')';
+   c.beginPath();
+   for(let x=0;x<=w+3;x+=3){
+    const u=x/w;
+    c.lineTo(x,h*(.74+i*.007+.12*Math.sin(6*u-.07*i)+.06*Math.cos(12*u+.04*i)));
+   }
+   c.stroke();
+  }
+  return;
+ }
  const night=prefs.wall===1;
  const palette=[
  ['#122344','#536eac','#ed9da0','#ffe2ab','#655176','#111e41'],

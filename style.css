@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
-:root{--ink:#fff;--tint:12 24 50;--line:#ffffff45;--soft:#ffffff1c;--shade:#07163030;color-scheme:dark}
+:root{--ink:#fff;--tint:16 17 20;--line:#ffffff30;--soft:#ffffff1c;--shade:#07163030;color-scheme:dark}
 .light{--ink:#13243b;--tint:244 249 255;--soft:#ffffff55;--line:#ffffff95;color-scheme:light}
-body{margin:0;background:#12213f;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+body{margin:0;background:#030405;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
 button,a,input,select{color:inherit;font:inherit;cursor:pointer}
 button,a{background:none;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:.22s}
@@ -12,13 +12,13 @@ header,header b,.tools,.actions,nav,.row,label,.clock,.bar{display:flex;align-it
 header,.row,.clock,label{justify-content:space-between}
 header{position:absolute;top:25px;left:4%;right:4%;color:white}
 header b{font-size:21px;letter-spacing:-.7px;gap:9px;text-shadow:0 2px 10px #06173581}
-.glass{border:1px solid var(--line);background:radial-gradient(350px circle at var(--x,0%) var(--y,0%),#ffffff20,transparent),rgb(var(--tint)/var(--alpha,.48));backdrop-filter:blur(var(--blur,22px)) saturate(145%);-webkit-backdrop-filter:blur(var(--blur,22px)) saturate(145%);box-shadow:0 20px 60px #05153438,inset 0 1px 1px #fff6,inset 0 -1px 2px #fff2;border-radius:32px}
+.glass{border:1px solid var(--line);background:radial-gradient(350px circle at var(--x,0%) var(--y,0%),#ffffff11,transparent),rgb(var(--tint)/var(--alpha,.48));backdrop-filter:blur(var(--blur,22px)) saturate(145%);-webkit-backdrop-filter:blur(var(--blur,22px)) saturate(145%);box-shadow:0 20px 60px #00000063,inset 0 1px 1px #ffffff40,inset 0 -1px 2px #fff2;border-radius:32px}
 .tools,nav{padding:5px;color:var(--ink);border-radius:99px}
 .tools button,.row button,.bar button{border-radius:50%;height:36px;width:36px}
 main{min-height:100svh;display:grid;place-content:center;grid-template-columns:1.13fr 1fr;gap:20px;padding:108px 0 142px}
 main,#pages{width:min(900px,92%);margin:auto}
 .identity{padding:42px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.avatar{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:38px serif;background:radial-gradient(ellipse at 30% 9%,#fff9,transparent 24%),radial-gradient(circle at 50% 40%,#6ca4fd2b 40%,#9eefff77 67%,#ffffffab 75%);box-shadow:0 10px 18px #04234e33,inset 0 1px 2px white;border:1px solid #fff7}
+.avatar{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:38px serif;background:radial-gradient(ellipse at 30% 9%,#fff9,transparent 24%),radial-gradient(circle at 50% 40%,#747f8e2b 40%,#c9d9e977 67%,#ffffffab 75%);box-shadow:0 10px 18px #04234e33,inset 0 1px 2px white;border:1px solid #fff7}
 .avatar img{width:84px;height:84px;border-radius:50%;object-fit:cover}
 h1{font-size:44px;letter-spacing:2px;line-height:1.2;margin:22px 0 4px}
 .handle,small,#date{opacity:.86;letter-spacing:1px;font-size:14px}
@@ -84,3 +84,13 @@ nav button{width:min(15vw,58px)}
   nav button:has(+ button:hover),nav button:hover+button{transform:translateY(-3px) scale(1.05)}
 }
 @media(max-width:760px){.window{top:calc((100dvh - 88px)/2);max-height:calc(100dvh - 110px)}}
+
+/* Obsidian */
+:root:not(.light) .handle,:root:not(.light) small{color:#c7ced7;opacity:1}
+:root:not(.light) #featured small,:root:not(.light) nav button[aria-pressed=true]{color:#8bdcff}
+:root:not(.light) nav button[aria-pressed=true]{background:#78cfff19;box-shadow:inset 0 0 0 1px #9edfff40,0 0 18px #5fcaff0d}
+:root:not(.light) #dots .on{background:#80d9ff;box-shadow:0 0 10px #67dbff66}
+:root:not(.light) #git{background:#f3f5f7;color:#101114}
+:root:not(.light) .clock time{font-weight:300}
+:root:not(.light) .clock small::before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 3px 0;background:#86dfff;border-radius:50%;box-shadow:0 0 9px #82dfff99}
+:root:not(.light) .glass{backdrop-filter:blur(var(--blur,22px)) saturate(80%)}
