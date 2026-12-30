@@ -190,6 +190,47 @@
   }
   footer a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.25); }
   footer a:hover { color: var(--accent); }
+
+  :root { --muted:#d0deed; --accent:#9df4eb; }
+  #sky { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+  header { padding:clamp(66px,12vh,136px) 0 96px }
+  h1 { font-size:clamp(1.95rem,5vw,3.8rem); background:linear-gradient(145deg,white 45%,#91f5ea); background-clip:text }
+  .avatar,.navbar,.panel,.cta a {
+    border:1px solid #ffffff45;
+    box-shadow:inset 0 2px 2px #ffffff4d,inset 0 -2px 3px #a7efff38,0 16px 38px #020b2450;
+  }
+  .avatar {
+    background:radial-gradient(ellipse at 28% 12%,#fff9,transparent 20%),radial-gradient(circle at 52% 40%,#265b8733 43%,#6cf5ff66 66%,#fff9 76%);
+    font-family:serif; backdrop-filter:blur(3px) saturate(155%);
+  }
+  .cta a { background:linear-gradient(115deg,#aadfff38,#b2fff420);color:white;backdrop-filter:blur(14px) }
+  .panel { background:radial-gradient(380px circle at var(--x,15%) var(--y,0%),#bcf7ff24,transparent),#07162b99; border-radius:30px }
+  .navbar { bottom:calc(16px + env(safe-area-inset-bottom)); padding:6px; gap:0; background:#06172fb8; backdrop-filter:blur(15px) saturate(165%) }
+  .navbar a { position:relative; width:clamp(64px,20vw,86px); text-align:center; padding:9px 0; opacity:1 }
+  .navbar::before { content:""; position:absolute; inset:6px auto 6px 6px; width:calc((100% - 12px)/4); border-radius:99px; background:linear-gradient(160deg,#b6fff85c,#b6d1ff26); box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 2px #afffef88; transform:translateX(var(--offset,0%)); transition:transform .48s cubic-bezier(.22,1.45,.35,1) }
+  .navbar a[aria-current] { color:white; font-weight:600 }
+  a:focus-visible { outline:3px solid var(--accent);outline-offset:3px }
+  footer { padding-bottom:128px }
+  @supports not (backdrop-filter:blur(1px)) { .panel,.navbar { background:#0c2139f5 } }
+  @media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto }
+    *,*::before { transition:none!important; animation:none!important }
+  }
+
+  .wrap {max-width:1050px}
+  .intro {display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin:0 0 24px}
+  .intro section {margin:0}
+  .clock[hidden]{display:none}
+  .clock {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+  .clock small {letter-spacing:3px;color:var(--accent)}
+  time {font-size:clamp(38px,5vw,60px);line-height:1.2;font-weight:300;font-variant-numeric:tabular-nums}
+  .tags {display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .tags span {border:1px solid #ffffff36;border-radius:40px;padding:3px 13px;font-size:13px;background:#ffffff0d}
+  .card h3::after {content:'↗'; float:right}
+  header {text-shadow:0 2px 14px #03163180}
+  h1 {text-shadow:none}
+  .tagline {color:#fff}
+  @media(max-width:720px){.intro{grid-template-columns:1fr}.clock{flex-direction:row;flex-wrap:wrap;gap:12px;padding:18px}.clock small{letter-spacing:1px}time{font-size:26px}.wrap{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -197,22 +238,24 @@
 <div class="blob b1"></div>
 <div class="blob b2"></div>
 <div class="blob b3"></div>
-<div class="grain"></div>
+<canvas id="sky" aria-hidden="true"></canvas><div class="grain"></div>
 
 <div class="wrap">
 
-  <header>
+  <header id="home">
     <div class="avatar">詺</div>
     <h1>你好，我是无詺五</h1>
     <p class="tagline">开发者<span class="dot">·</span>折腾技术<span class="dot">·</span>热爱开源</p>
     <div class="cta"><a href="https://github.com/Mrlyh666" target="_blank" rel="noopener">GitHub @Mrlyh666 →</a></div>
   </header>
 
-  <section class="panel glass bio" id="about">
+  <div class="intro" id="about"><section class="panel glass bio">
     <h2>简介 <span class="badge">ABOUT</span></h2>
-    <p>欢迎来到我的个人主页。我平时写写代码、做做项目，关注的工具链和开源技术比较杂。</p>
-    <p>下面是我的一些公开项目，欢迎参观、提 Issue。</p>
+    <p>我是无詺五，喜欢把日常遇到的问题做成开源工具。从电商智能客服到 GitHub 趋势周报，也在尝试把音乐播放器带到 iOS。</p>
+    <div class="tags"><span>Python</span><span>JavaScript</span><span>Swift</span></div>
   </section>
+  <aside class="panel glass clock" hidden><small>北京时间</small><time></time><span id="date"></span></aside>
+  </div>
 
   <section id="projects">
     <div class="panel glass">
@@ -256,11 +299,102 @@
 
 </div>
 
-<nav class="navbar glass">
+<nav class="navbar glass" aria-label="页面导航">
+  <a href="#home">首页</a>
   <a href="#about">简介</a>
   <a href="#projects">项目</a>
   <a href="#contact">联系</a>
 </nav>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="map" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<script>
+const clock=document.querySelector('time');
+function tick(){
+  const now=new Date(), timeZone='Asia/Shanghai';
+  clock.dateTime=now.toISOString();
+  clock.textContent=now.toLocaleTimeString('zh-CN',{timeZone,hour:'2-digit',minute:'2-digit',hour12:false});
+  document.querySelector('#date').textContent=now.toLocaleDateString('zh-CN',{timeZone,month:'long',day:'numeric',weekday:'short'});
+}
+tick(); setInterval(tick,10000);
+clock.parentElement.hidden=false;
+const nav=document.querySelector('nav'), links=[...nav.querySelectorAll('a')];
+const sections=links.map(a=>document.querySelector(a.hash));
+function highlight(){
+  const last=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  let active=last?3:0;
+  if(!last) sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=Math.min(125,innerHeight*.18))active=i});
+  if(last && location.hash==='#projects' && sections[2].getBoundingClientRect().top>=-3)active=2;
+  nav.style.setProperty('--offset',active*100+'%');
+  links.forEach((a,i)=>i===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',highlight);
+addEventListener('scroll',highlight,{passive:true});
+highlight();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.panel').forEach(p=>p.onpointermove=e=>{
+  if(reduced.matches||e.pointerType!=='mouse')return;
+  const r=p.getBoundingClientRect();
+  p.style.setProperty('--x',e.clientX-r.left+'px');
+  p.style.setProperty('--y',e.clientY-r.top+'px');
+});
+// Radial displacement increases only near the glass rim.
+const lens=document.createElement('canvas');
+lens.width=lens.height=96;
+const ctx=lens.getContext('2d'), map=ctx.createImageData(96,96);
+for(let i=0;i<9216;i++){
+  const x=i%96-47.5,y=Math.floor(i/96)-47.5,r=Math.hypot(x,y);
+  const strength=Math.sin(Math.PI*Math.min(1,Math.max(0,(r-29)/19)));
+  map.data.set([128-x*strength*2.5,128-y*strength*2.5,128,255],4*i);
+}
+ctx.putImageData(map,0,0);
+document.querySelector('#map').setAttribute('href',lens.toDataURL());
+if(CSS.supports('backdrop-filter','url(#lens) blur(2px)'))
+  document.querySelector('.avatar').style.backdropFilter='url(#lens) blur(2px) saturate(160%)';
+
+// Paint once per viewport size, no continuous animation loop.
+function landscape(){
+  const canvas=document.querySelector('#sky'), c=canvas.getContext('2d');
+  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,1.6);
+  canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
+  let seed=1053;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  let gradient=c.createLinearGradient(0,0,0,h);
+  ['#040b20','#0c2851','#437faa','#73c8ca','#101e3b'].forEach((v,i)=>gradient.addColorStop(i/4,v));
+  c.fillStyle=gradient;c.fillRect(0,0,w,h);
+  for(let i=0;i<w*h/1800;i++){
+    c.fillStyle='rgba(255,255,255,'+rand()*.8+')';
+    c.beginPath();c.arc(rand()*w,rand()*h*.54,rand()*1.1,0,7);c.fill();
+  }
+  c.globalCompositeOperation='screen';
+  for(let x=0;x<w;x++){
+    const u=x/w, y=h*(.26+.16*Math.sin(u*5-1)+.028*Math.sin(13*u));
+    const g=c.createLinearGradient(0,y-h*.38,0,y+h*.11);
+    const tone=u<.55?'59,255,198':'139,126,255';
+    const a=(.25+.75*Math.abs(2*u-1))*(.52+.13*rand()+.1*Math.sin(u*83));
+    for(const [v,m] of [[0,0],[.56,.28],[.76,1],[.82,.58],[1,0]])g.addColorStop(v,'rgba('+tone+','+a*m+')');
+    c.fillStyle=g;c.fillRect(x,0,1,h);
+  }
+  c.globalCompositeOperation='source-over';
+  ['#43759b','#295577','#173859','#0c2340','#06142b'].forEach((color,i)=>{
+    c.fillStyle=color;c.beginPath();c.moveTo(0,h);
+    let noise=0;
+    for(let x=0;x<=w;x++){
+      noise=noise*.96+rand()*2-1;
+      const u=x/w, y=.63+i*.063-.23*Math.abs(u-.5)+.066*Math.sin(8*u+i*2)+.021*Math.cos(23*u+i)+.008*Math.sin(71*u+i);
+      c.lineTo(x,h*y+noise);
+    }
+    c.lineTo(w,h);c.fill();
+  });
+  highlight();
+}
+landscape();
+let pending;
+addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(landscape,140)});
+</script>
 </body>
 </html>
