@@ -66,12 +66,17 @@
 
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
-  /* ---- 顶部导航胶囊 ---- */
+  /* ---- 底部悬浮导航 dock ---- */
   .navbar {
-    position: sticky; top: 18px; z-index: 10;
-    width: fit-content; margin: 18px auto 0;
-    padding: 10px 26px; border-radius: 999px;
-    display: flex; gap: 24px;
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    z-index: 10; width: max-content;
+    padding: 12px 30px; border-radius: 999px;
+    display: flex; gap: 26px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  @media (max-width: 640px) {
+    .navbar { bottom: 14px; padding: 10px 20px; gap: 20px; }
   }
   .navbar a {
     color: var(--text); text-decoration: none; font-size: 0.92rem;
@@ -180,7 +185,7 @@
   .contact svg { fill: currentColor; }
 
   footer {
-    margin: 56px 0 0; padding: 26px 20 40px; text-align: center;
+    margin: 56px 0 110px; padding: 26px 20 40px; text-align: center;
     color: var(--muted); font-size: 0.84rem; letter-spacing: 1px;
   }
   footer a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.25); }
@@ -193,12 +198,6 @@
 <div class="blob b2"></div>
 <div class="blob b3"></div>
 <div class="grain"></div>
-
-<nav class="navbar glass">
-  <a href="#about">简介</a>
-  <a href="#projects">项目</a>
-  <a href="#contact">联系</a>
-</nav>
 
 <div class="wrap">
 
@@ -256,5 +255,12 @@
   </footer>
 
 </div>
+
+<nav class="navbar glass">
+  <a href="#about">简介</a>
+  <a href="#projects">项目</a>
+  <a href="#contact">联系</a>
+</nav>
+
 </body>
 </html>
